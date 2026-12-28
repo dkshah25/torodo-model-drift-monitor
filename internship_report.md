@@ -20,10 +20,10 @@ This report documents my ongoing applied AI and Machine Learning internship at *
 
 ## 3. Project 1 — Task 2: Loom Fault Classifier from Vibration Data
 **What was asked and why it mattered:**  
-Tantuvi Textiles needed an automated classifier to detect four loom conditions (`normal`, `bearing_wear`, `belt_slip`, `misalignment`) from 2-second mono WAV vibration recordings (2000 Hz or 4000 Hz) so technicians could prioritize maintenance.
+Tantuvi Textiles needed an automated classifier to detect four loom conditions (`normal`, `bearing_wear`, `belt_slip`, `misalignment`) from 2-second mono WAV vibration recordings (2000 Hz or 4000 Hz) so technicians could prioritize maintenance before minor faults caused loom downtime.
 
 **What I did, step by step:**  
-I audited the raw audio recordings, applied six data-cleaning rules to retain **201** labelled recordings across **24** looms (plus **6** unlabelled recordings for prediction), and extracted time- and frequency-domain features including `running_speed_hz`, `band_500_1000_share`, and `spectral_centroid_hz`. I evaluated a Random Forest classifier using both `StratifiedKFold` and loom-grouped `GroupKFold` cross-validation to test generalization to unseen looms.
+I audited the raw audio recordings, applied six data-cleaning rules to retain **201** labelled recordings across **24** looms (plus **6** unlabelled recordings for prediction), and extracted time- and frequency-domain features including `running_speed_hz` (0.231 importance), `band_500_1000_share` (0.164), and `spectral_centroid_hz` (0.148). Physically, belt slip lowers running speed below 10 Hz, misalignment shifts the dominant peak to ~20 Hz (twice running speed), and bearing wear elevates high-frequency energy (500–1000 Hz). I evaluated a Random Forest classifier using both `StratifiedKFold` and loom-grouped `GroupKFold` cross-validation to test generalization to unseen looms.
 
 **Result, what went wrong, and what I learned:**  
 `StratifiedKFold` achieved **0.9851** accuracy (**0.9804** pooled OOF macro-F1), whereas `GroupKFold` achieved **0.9403** accuracy (**0.9266** pooled OOF macro-F1), compared with **0.6169** accuracy (**0.1908** macro-F1) for the majority baseline. The gap between `StratifiedKFold` and `GroupKFold` showed that loom-level grouping is essential to avoid optimistic leakage when predicting on new looms.  
@@ -46,21 +46,21 @@ The final cleaned dataset retained **433** images (`KEEP`: 386, `RELABEL`: 47, `
 
 ## 5. Project 3 — Task 4: Model Drift Diagnosis and Monitoring
 **What was asked and why it mattered:**  
-On 7 September 2026, Tantuvi Textiles deployed loom-health model v1 (multinomial logistic regression on 10 vibration features predicting `normal`, `bearing_wear`, `belt_slip`, or `misalignment`). After four stable weeks, Hall B technicians reported excessive false alarms, Hall C's six new looms were flagged almost every shift, and Hall A experienced increased belt-slip alerts. I was asked to diagnose what went wrong, separate pipeline bugs from genuine shop-floor changes, retrain a clean v2 model, and ship a tested weekly drift monitor.
+On 7 September 2026, Tantuvi Textiles deployed an initial loom-health model (multinomial logistic regression on 10 vibration features predicting `normal`, `bearing_wear`, `belt_slip`, or `misalignment`). After four stable weeks, Hall B technicians reported excessive false alarms, Hall C's six new looms were flagged almost every shift, and Hall A experienced increased belt-slip alerts. I was asked to diagnose what went wrong, separate pipeline bugs from genuine shop-floor changes, retrain a clean model, and ship a tested weekly drift monitor.
 
 **What I did, step by step:**  
-I began by deduplicating `production_log.csv` from 6,975 raw rows to **6,864** unique readings (**111** duplicate `reading_id`s removed), converting all timestamps to IST (Week 1 starting Monday 7 September 2026), and joining `verified_labels.csv` (**1,087** matched, **8** unmatched IDs) and `loom_register.csv`. Running `score_v1.py` reproduced **6,864 / 6,864 (100%)** of v1's logged predictions, but evaluation on audited readings ($n = 1,076$ scorable) showed overall accuracy of **0.8262** and macro-F1 of **0.7079**—far below the handover note's "98% accuracy" claim. Splitting by hall revealed Hall B at **0.6134** accuracy (**0.6024** macro-F1), Hall C at **0.8775** accuracy (**0.7228** macro-F1), and Hall A at **0.9711** accuracy (**0.9184** macro-F1).
+I began by deduplicating `production_log.csv` from 6,975 raw rows to **6,864** unique readings (**111** duplicate `reading_id`s removed), converting all timestamps to IST (Week 1 starting Monday 7 September 2026), and joining `verified_labels.csv` (**1,087** matched, **8** unmatched IDs) and `loom_register.csv`. Re-scoring the production log reproduced **6,864 / 6,864 (100%)** of the deployed model's logged predictions, but evaluation on audited readings ($n = 1,076$ scorable) showed overall accuracy of **0.8262** and macro-F1 of **0.7079**—far below the handover note's "98% accuracy" claim. Splitting by hall revealed Hall B at **0.6134** accuracy (**0.6024** macro-F1), Hall C at **0.8775** accuracy (**0.7228** macro-F1), and Hall A at **0.9711** accuracy (**0.9184** macro-F1).
 
-Next, I fixed three bugs in the contractor's `psi()` function (reference-based quantile binning, zero-count smoothing, and NaN handling) and computed weekly per-hall PSI. Cross-referencing feature shifts against `plant_change_log.md` and `logger_firmware_2.3_release_notes.txt` isolated three distinct root causes:
+Next, I fixed three bugs in the contractor's Population Stability Index (`psi()`) function (reference-based quantile binning, zero-count smoothing, and NaN handling) and computed weekly per-hall PSI. Cross-referencing feature shifts against `plant_change_log.md` and `logger_firmware_2.3_release_notes.txt` isolated three distinct root causes:
 1. **Firmware 2.3 scaling bug (data pipeline problem):** Updating loggers to firmware 2.3 changed the sensor range from ±8 g to ±4 g without updating the gateway conversion factor, doubling `rms_g` and `peak_g` and quadrupling band energies (`band_*_g2`) while leaving `kurtosis` and `spectral_centroid_hz` unchanged. This hit Hall B in Week 5 (05 Oct 2026) and Hall A in Week 13 (30 Nov 2026).
-2. **New RL-9 looms (unseen machine type):** Hall C commissioned six `RL-9` looms (`C-13` to `C-18`) in Week 8 (26 Oct 2026) that were absent from v1's `RL-6` training set.
-3. **New drive-belt supplier lot (genuine shop-floor change):** Hall A's belt-slip increase after Week 9 (02 Nov 2026) was real, and v1 detected it accurately (**97.11%**).
+2. **New RL-9 looms (unseen machine type):** Hall C commissioned six `RL-9` looms (`C-13` to `C-18`) in Week 8 (26 Oct 2026) that were absent from the initial `RL-6` training set.
+3. **New drive-belt supplier lot (genuine shop-floor change):** Hall A's belt-slip increase after Week 9 (02 Nov 2026) was real, and the deployed model detected it accurately (**97.11%**).
 
 **Result, what went wrong, and what I learned:**  
-I implemented the firmware 2.3 scaling fix (`rms_g`/`peak_g` $\div 2$, `band_*_g2` $\div 4$) and trained **Model v2** strictly on data through Week 9 (no leakage from Weeks 10–12). Evaluated on the exact same **311** audited readings from Weeks 10–12:
-- `v1_raw`: Accuracy = **0.7010**, Macro-F1 = **0.6682** (Hall B = 0.4601, RL-9 = 0.1509)
-- `v1_pipeline_fixed`: Accuracy = **0.8939**, Macro-F1 = **0.7623** (Hall B = 0.6218, RL-9 = 0.1509)
-- `v2_retrained_w9`: Accuracy = **0.9486**, Macro-F1 = **0.9024** (Hall B = 0.6984, RL-9 = 0.2319)
+I implemented the firmware 2.3 scaling fix (`rms_g`/`peak_g` $\div 2$, `band_*_g2` $\div 4$) and trained a **retrained model** strictly on data through Week 9 (no leakage from Weeks 10–12). Evaluated on the exact same **311** audited readings from Weeks 10–12:
+- **Initial model (raw):** Accuracy = **0.7010**, Macro-F1 = **0.6682** (Hall B = 0.4601, RL-9 = 0.1509)
+- **Initial model (pipeline-fixed):** Accuracy = **0.8939**, Macro-F1 = **0.7623** (Hall B = 0.6218, RL-9 = 0.1509)
+- **Retrained model (through Week 9):** Accuracy = **0.9486**, Macro-F1 = **0.9024** (Hall B = 0.6984, RL-9 = 0.2319)
 
 I also completed `src/monitor.py`, ran it on `incoming_week13.csv` (`reports/week13.md`), wrote 5 passing `pytest` tests (`tests/test_monitor.py`), and verified a green GitHub Actions CI run.  
 **Link:** https://github.com/dkshah25/torodo-model-drift-monitor
