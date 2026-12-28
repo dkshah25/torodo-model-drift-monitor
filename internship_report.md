@@ -1,17 +1,19 @@
 # Internship Report — Applied AI & Machine Learning
 
 ## 1. Cover Page
-- **Name:** [Student Name]
-- **Roll Number:** [Roll Number]
-- **Course & College:** [Course / Department / College Name]
-- **Internship Field:** Applied AI & Machine Learning (Torodo by Workora)
-- **Internship ID:** [Torodo Internship ID]
-- **Duration:** [Start Date] to [End Date]
+- **Name:** Dharmit Kunal Shah
+- **PRN / Roll Number:** 25070122073
+- **Degree & Branch:** Bachelor of Technology — Computer Science and Engineering
+- **College:** Symbiosis Institute of Technology, Pune
+- **Organisation:** Torodo by Workora
+- **Internship Field:** AI & Machine Learning
+- **Internship ID:** TOR-2612-97W5GY
+- **Official Period:** 26 December 2026 to 23 February 2027 (Ongoing)
 
 ---
 
 ## 2. Introduction
-This report documents my applied AI and Machine Learning internship completed online through **Torodo by Workora**. The internship was structured around realistic, end-to-end engineering briefs in which each task began with a raw data package, starter code, and domain documentation, and was evaluated through reproducible deliverables, public GitHub repositories, and independent rubric checks. All company names (such as **Tantuvi Textiles**, a fictional power-loom weaving mill in Ichalkaranji, Maharashtra) and datasets used in these projects are synthetic and created specifically for training. Across the internship, the core emphasis was not on chasing high benchmark scores with complex models, but on diagnosing data quality, isolating pipeline faults from genuine operational changes, enforcing leakage-free evaluation protocols, and building maintainable monitoring software.
+This report documents my ongoing applied AI and Machine Learning internship at **Torodo by Workora** (26 December 2026 to 23 February 2027; Internship ID: `TOR-2612-97W5GY`). The internship was structured around realistic, end-to-end engineering briefs in which each task began with a raw data package, starter code, and domain documentation, and was evaluated through reproducible deliverables, public GitHub repositories, and independent rubric checks. All company names (such as **Tantuvi Textiles**, a fictional power-loom weaving mill in Ichalkaranji, Maharashtra) and datasets used in these projects are synthetic and created specifically for training. Across the internship, the core emphasis was not on chasing high benchmark scores with complex models, but on diagnosing data quality, isolating pipeline faults from genuine operational changes, enforcing leakage-free evaluation protocols, and building maintainable monitoring software.
 
 ---
 
