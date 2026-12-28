@@ -1,0 +1,122 @@
+{
+  "inventory": {
+    "loom_register": {
+      "rows": 46,
+      "cols": [
+        "loom_id",
+        "hall",
+        "loom_model",
+        "nominal_picks_per_min",
+        "commissioned_on"
+      ]
+    },
+    "reference_window": {
+      "rows": 3640,
+      "cols": [
+        "reading_id",
+        "timestamp_ist",
+        "loom_id",
+        "hall",
+        "firmware",
+        "rms_g",
+        "peak_g",
+        "crest_factor",
+        "kurtosis",
+        "running_speed_hz",
+        "speed_jitter_pct",
+        "spectral_centroid_hz",
+        "band_low_g2",
+        "band_mid_g2",
+        "band_high_g2",
+        "label"
+      ]
+    },
+    "production_log_raw": {
+      "rows": 6975,
+      "cols": [
+        "reading_id",
+        "timestamp",
+        "loom_id",
+        "hall",
+        "firmware",
+        "rms_g",
+        "peak_g",
+        "crest_factor",
+        "kurtosis",
+        "running_speed_hz",
+        "speed_jitter_pct",
+        "spectral_centroid_hz",
+        "band_low_g2",
+        "band_mid_g2",
+        "band_high_g2",
+        "pred_v1",
+        "conf_v1"
+      ]
+    },
+    "verified_labels": {
+      "rows": 1095,
+      "cols": [
+        "reading_id",
+        "checked_on",
+        "verified_label",
+        "technician"
+      ]
+    },
+    "incoming_week13": {
+      "rows": 644,
+      "cols": [
+        "reading_id",
+        "timestamp",
+        "loom_id",
+        "hall",
+        "firmware",
+        "rms_g",
+        "peak_g",
+        "crest_factor",
+        "kurtosis",
+        "running_speed_hz",
+        "speed_jitter_pct",
+        "spectral_centroid_hz",
+        "band_low_g2",
+        "band_mid_g2",
+        "band_high_g2",
+        "pred_v1",
+        "conf_v1"
+      ]
+    }
+  },
+  "cleaning": {
+    "raw_production_rows": 6975,
+    "duplicate_reading_id_removed": 111,
+    "cleaned_production_rows": 6864,
+    "rows_with_missing_features": 65,
+    "rows_no_score": 65,
+    "verified_labels_total": 1095,
+    "verified_labels_matched": 1087,
+    "verified_labels_unmatched": 8,
+    "unmatched_reading_ids": [
+      "PR-O00433",
+      "PR-O00761",
+      "PR-O01271",
+      "PR-O03295",
+      "PR-O04848",
+      "PR-O06281",
+      "PR-O06330",
+      "PR-O06726"
+    ],
+    "weeks_present": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  }
+}

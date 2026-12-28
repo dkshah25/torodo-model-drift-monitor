@@ -1,0 +1,4 @@
+model,n_eval,accuracy,macro_f1,hall_B_macro_f1,RL9_macro_f1
+v1_raw,311,0.701,0.6682,0.4601,0.1509
+v1_pipeline_fixed,311,0.8939,0.7623,0.6218,0.1509
+v2_retrained_w9,311,0.9486,0.9024,0.6984,0.2319

@@ -1,0 +1,7 @@
+check,status,detail
+Cleaning counts,PASS,6864
+V1 100% reproduction,PASS,6864/6864
+V2 comparison (3 models),PASS,"[0.6682, 0.7623, 0.9024]"
+Week 13 monitor,PASS,rows=30
+Factory message & memo,PASS,present
+Internship report & viva,PASS,present

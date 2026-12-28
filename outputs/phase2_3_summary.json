@@ -1,0 +1,27 @@
+{
+  "v1_reproduction_matches": 6864,
+  "v1_reproduction_total": 6864,
+  "audited_n": 1076,
+  "v1_audited_accuracy": 0.8262,
+  "v1_audited_macro_f1": 0.7079,
+  "hall_metrics": [
+    {
+      "hall": "A",
+      "n": 381,
+      "accuracy": 0.9711,
+      "macro_f1": 0.9184
+    },
+    {
+      "hall": "B",
+      "n": 344,
+      "accuracy": 0.6134,
+      "macro_f1": 0.6024
+    },
+    {
+      "hall": "C",
+      "n": 351,
+      "accuracy": 0.8775,
+      "macro_f1": 0.7228
+    }
+  ]
+}
