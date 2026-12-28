@@ -25,4 +25,6 @@ python AUDIT/run_audit.py
 ```
 
 - **Executed Notebook:** [notebooks/model_drift_diagnosis.ipynb](notebooks/model_drift_diagnosis.ipynb)
+- **Reports & Deliverables:** [reports/week13.md](reports/week13.md) | [reports/root_causes.md](reports/root_causes.md) | [memo.md](memo.md)
+- **Internship Deliverables:** [internship_report.md](internship_report.md) ([PDF](internship_report.pdf)) | [internship_slides.pptx](internship_slides.pptx) ([PDF](internship_slides.pdf)) | [viva_answers.md](viva_answers.md)
 - *Disclaimer: All data is synthetic and created for Torodo.*
