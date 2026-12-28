@@ -3,256 +3,229 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Torodo AI & ML Internship — Dharmit Kunal Shah</title>
+  <title>Applied AI & ML Internship — Dharmit Kunal Shah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b1120;
-      --card: rgba(30, 41, 59, 0.72);
-      --border: rgba(148, 163, 184, 0.18);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent2: #818cf8;
-      --good: #34d399;
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #1d4ed8;
+      --good: #047857;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 15% 15%, #1e293b 0%, var(--bg) 60%);
-      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
       height: 100vh;
       overflow: hidden;
-      user-select: none;
+      -webkit-font-smoothing: antialiased;
     }
-    .progress {
-      position: fixed; top: 0; left: 0; height: 4px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 100;
+    code, .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--line); z-index: 50;
+    }
+    .topbar-fill {
+      height: 100%; background: var(--ink); width: 0%;
+      transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .deck { position: relative; width: 100%; height: 100%; }
     .slide {
       position: absolute; inset: 0;
-      padding: 4.5rem 6rem 5rem;
-      display: flex; flex-direction: column; justify-content: center;
-      opacity: 0; transform: translateX(40px) scale(0.98);
+      padding: 4.5rem 6.5rem 5.5rem;
+      display: grid; grid-template-rows: auto 1fr;
+      opacity: 0; transform: translateY(16px);
       pointer-events: none;
-      transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .slide.active { opacity: 1; transform: translateX(0) scale(1); pointer-events: auto; }
-    .slide.prev { opacity: 0; transform: translateX(-40px) scale(0.98); }
-
-    .badge {
-      display: inline-block; width: fit-content;
-      padding: 0.35rem 0.9rem; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--accent); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em;
-      text-transform: uppercase; margin-bottom: 1.1rem;
+    .slide.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .kicker {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.65rem;
     }
-    h1 {
-      font-size: 3.1rem; line-height: 1.15; font-weight: 800;
-      background: linear-gradient(135deg, #ffffff 30%, #93c5fd 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      margin-bottom: 1rem;
+    h1 { font-size: 3.25rem; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; max-width: 18ch; }
+    h2 { font-size: 2rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+    .body { padding-top: 2rem; display: grid; gap: 2.5rem; align-content: start; }
+    .cols-2 { grid-template-columns: 1.1fr 1fr; }
+    .cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; border-bottom: 1px solid var(--line); padding-bottom: 1.5rem; }
+    .stat-val { font-size: 2.35rem; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .stat-val.accent { color: var(--accent); }
+    .stat-val.good { color: var(--good); }
+    .stat-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 0.25rem; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem;
     }
-    h2 { font-size: 2.15rem; font-weight: 700; margin-bottom: 1.5rem; color: #f1f5f9; }
-    .subtitle { font-size: 1.3rem; color: var(--muted); max-width: 52rem; line-height: 1.5; margin-bottom: 2rem; }
-
-    .grid { display: grid; gap: 1.25rem; }
-    .grid-2 { grid-template-columns: 1fr 1fr; }
-    .grid-3 { grid-template-columns: repeat(3, 1fr); }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 1.4rem 1.6rem;
-      backdrop-filter: blur(12px);
-      opacity: 0; transform: translateY(18px);
-      transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.25s ease;
+    .list { display: flex; flex-direction: column; gap: 0.9rem; }
+    .list-item {
+      font-size: 0.98rem; line-height: 1.55; color: #374151;
+      padding-left: 1rem; border-left: 2px solid var(--line);
     }
-    .slide.active .card { opacity: 1; transform: translateY(0); }
-    .slide.active .card:nth-child(1) { transition-delay: 0.10s; }
-    .slide.active .card:nth-child(2) { transition-delay: 0.20s; }
-    .slide.active .card:nth-child(3) { transition-delay: 0.30s; }
-    .slide.active .card:nth-child(4) { transition-delay: 0.40s; }
-    .card:hover { border-color: rgba(56, 189, 248, 0.5); }
-
-    .metric { font-size: 2.2rem; font-weight: 800; color: var(--accent); margin-bottom: 0.25rem; }
-    .metric.good { color: var(--good); }
-    .label { font-size: 0.9rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
-    li { font-size: 1.08rem; line-height: 1.5; color: #e2e8f0; padding-left: 1.2rem; position: relative; }
-    li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
-    img.chart { width: 100%; border-radius: 12px; border: 1px solid var(--border); background: #fff; }
-    a { color: var(--accent); text-decoration: none; }
+    .list-item strong { color: var(--ink); font-weight: 600; }
+    .fig { width: 100%; border: 1px solid var(--line); border-radius: 4px; background: #fff; display: block; }
+    .bar-track { height: 8px; background: #f3f4f6; border-radius: 4px; overflow: hidden; margin: 0.4rem 0 1rem; }
+    .bar-fill { height: 100%; background: var(--ink); border-radius: 4px; }
+    .bar-fill.accent { background: var(--accent); }
+    .bar-fill.good { background: var(--good); }
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
     a:hover { text-decoration: underline; }
-
-    .nav {
-      position: fixed; bottom: 1.5rem; left: 6rem; right: 6rem;
+    .footer {
+      position: fixed; bottom: 1.5rem; left: 6.5rem; right: 6.5rem;
       display: flex; justify-content: space-between; align-items: center;
-      color: var(--muted); font-size: 0.9rem;
+      font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 0.9rem;
     }
-    .btns { display: flex; gap: 0.6rem; }
+    .controls { display: flex; gap: 0.5rem; align-items: center; }
     button {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      padding: 0.45rem 1rem; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
-      transition: background 0.2s, border-color 0.2s;
+      background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+      padding: 0.35rem 0.8rem; border-radius: 4px; font-size: 0.8rem; font-weight: 500; cursor: pointer;
     }
-    button:hover { background: rgba(56, 189, 248, 0.18); border-color: var(--accent); }
+    button:hover { border-color: var(--ink); }
   </style>
 </head>
 <body>
-  <div class="progress" id="progress"></div>
-  <div class="deck" id="deck">
+  <div class="topbar"><div class="topbar-fill" id="bar"></div></div>
+  <div class="deck">
 
-    <!-- Slide 1 -->
+    <!-- 1 -->
     <section class="slide active">
-      <div class="badge">Torodo by Workora · AI & ML Internship</div>
-      <h1>Applied Machine Learning &<br/>MLOps Portfolio</h1>
-      <p class="subtitle">Data Quality Auditing, Vibration Fault Classification, and Production Drift Monitoring for Tantuvi Textiles (Synthetic Training Exercise)</p>
-      <div class="grid grid-3">
-        <div class="card"><div class="label">Student</div><div style="margin-top:.4rem;font-weight:600;">Dharmit Kunal Shah</div><div style="color:var(--muted);font-size:.9rem;">PRN: 25070122073</div></div>
-        <div class="card"><div class="label">Programme</div><div style="margin-top:.4rem;font-weight:600;">B.Tech. CSE (2025–2029)</div><div style="color:var(--muted);font-size:.9rem;">SIT Pune · Symbiosis International</div></div>
-        <div class="card"><div class="label">Internship</div><div style="margin-top:.4rem;font-weight:600;">ID: TOR-2612-97W5GY</div><div style="color:var(--muted);font-size:.9rem;">26 Dec 2026 – 23 Feb 2027 (Ongoing)</div></div>
+      <div>
+        <div class="kicker">Torodo by Workora · AI & Machine Learning Internship</div>
+        <h1>Applied ML & MLOps Portfolio</h1>
       </div>
-    </section>
-
-    <!-- Slide 2 -->
-    <section class="slide">
-      <div class="badge">Overview</div>
-      <h2>Three Interconnected ML Engineering Projects</h2>
-      <div class="grid grid-3">
-        <div class="card"><div class="metric">Task 2</div><p style="color:var(--muted);margin-top:.5rem;">Classify 4 loom faults from 2-second vibration WAVs while preventing loom-level leakage.</p></div>
-        <div class="card"><div class="metric">Task 3</div><p style="color:var(--muted);margin-top:.5rem;">Audit noisy fabric-patch labels (LabelLens) and quantify cleaning impact on an isolated gold set.</p></div>
-        <div class="card"><div class="metric">Task 4</div><p style="color:var(--muted);margin-top:.5rem;">Diagnose production drift, separate pipeline bugs from real wear, retrain, and ship a CLI monitor.</p></div>
-      </div>
-    </section>
-
-    <!-- Slide 3: Task 2 -->
-    <section class="slide">
-      <div class="badge">Task 2 · Audio & Vibration</div>
-      <h2>Loom Fault Classifier from Vibration Data</h2>
-      <div class="grid grid-2" style="align-items:center;">
-        <div class="card">
-          <div style="font-weight:600;margin-bottom:.8rem;color:var(--accent);">Macro-F1 Comparison & Top Features</div>
-          <div style="margin-bottom:.6rem;font-size:.9rem;">Majority Baseline <span style="float:right;color:var(--muted);">0.1908</span></div>
-          <div style="background:#1e293b;height:10px;border-radius:6px;margin-bottom:.8rem;"><div style="width:19%;height:100%;background:#64748b;border-radius:6px;"></div></div>
-          <div style="margin-bottom:.6rem;font-size:.9rem;">RF GroupKFold (By Loom) <span style="float:right;color:var(--good);">0.9266</span></div>
-          <div style="background:#1e293b;height:10px;border-radius:6px;margin-bottom:.8rem;"><div style="width:92.6%;height:100%;background:var(--good);border-radius:6px;"></div></div>
-          <div style="margin-bottom:.6rem;font-size:.9rem;">RF StratifiedKFold <span style="float:right;color:var(--accent);">0.9804</span></div>
-          <div style="background:#1e293b;height:10px;border-radius:6px;margin-bottom:1rem;"><div style="width:98%;height:100%;background:var(--accent);border-radius:6px;"></div></div>
-          <div style="font-size:.85rem;color:var(--muted);">Top Features: <code>running_speed_hz</code> (0.231) · <code>band_500_1000_share</code> (0.164) · <code>spectral_centroid_hz</code> (0.148)</div>
-        </div>
-        <div class="card">
-          <ul>
-            <li><b>201</b> labelled 2-second WAVs (2000/4000 Hz) across <b>24 looms</b> + 6 unlabelled recordings after 6 cleaning rules.</li>
-            <li><b>Physics:</b> <code>belt_slip</code> lowers speed &lt;10 Hz; <code>misalignment</code> peaks at ~20 Hz (2×); <code>bearing_wear</code> elevates 500–1000 Hz.</li>
-            <li><code>GroupKFold</code> (0.9403 acc) exposes optimistic leakage in <code>StratifiedKFold</code> (0.9851 acc) when looms repeat across folds.</li>
-          </ul>
+      <div class="body" style="align-content:end;">
+        <p style="font-size:1.15rem;color:#374151;max-width:56ch;line-height:1.6;">
+          Vibration fault classification, label quality auditing, and production drift monitoring for Tantuvi Textiles (synthetic training exercise).
+        </p>
+        <div class="stat-row" style="border-bottom:none;padding-bottom:0;">
+          <div><div class="stat-lbl">Student</div><div style="font-weight:600;margin-top:.25rem;">Dharmit Kunal Shah</div><div class="stat-lbl mono">PRN 25070122073</div></div>
+          <div><div class="stat-lbl">Programme</div><div style="font-weight:600;margin-top:.25rem;">B.Tech. CSE (2025–2029)</div><div class="stat-lbl">SIT Pune · Symbiosis International</div></div>
+          <div><div class="stat-lbl">Internship</div><div style="font-weight:600;margin-top:.25rem;">ID: TOR-2612-97W5GY</div><div class="stat-lbl">26 Dec 2026 – 23 Feb 2027 (Ongoing)</div></div>
         </div>
       </div>
     </section>
 
-    <!-- Slide 4: Task 3 -->
+    <!-- 2 -->
     <section class="slide">
-      <div class="badge">Task 3 · LabelLens</div>
-      <h2>Label Quality Audit and Clean-Up</h2>
-      <div class="grid grid-2" style="align-items:center;">
-        <div class="card">
-          <img class="chart" src="assets/task3_batch_agreement.png" alt="Batch Unanimous Agreement" />
+      <div><div class="kicker">Overview</div><h2>Three-Project Engineering Arc</h2></div>
+      <div class="body cols-3">
+        <div class="panel"><div class="kicker">Task 2</div><p style="font-weight:600;margin-bottom:.5rem;">Loom Fault Classifier</p><p style="font-size:.92rem;color:#4b5563;line-height:1.5;">Classify 4 loom conditions from 2-second mono WAVs while preventing loom-level data leakage.</p></div>
+        <div class="panel"><div class="kicker">Task 3 · LabelLens</div><p style="font-weight:600;margin-bottom:.5rem;">Label Quality Audit</p><p style="font-size:.92rem;color:#4b5563;line-height:1.5;">Diagnose noisy fabric-patch labels, fix a 1-row paper-entry shift, and evaluate on an isolated gold set.</p></div>
+        <div class="panel"><div class="kicker">Task 4</div><p style="font-weight:600;margin-bottom:.5rem;">Drift Diagnosis & Monitor</p><p style="font-size:.92rem;color:#4b5563;line-height:1.5;">Separate firmware scaling bugs from genuine wear, retrain without leakage, and ship a CLI monitor.</p></div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide">
+      <div><div class="kicker">Task 2 · Vibration Audio</div><h2>Loom Fault Classifier from Vibration Data</h2></div>
+      <div class="body cols-2">
+        <div class="panel">
+          <div style="font-weight:600;font-size:.9rem;margin-bottom:1rem;">Cross-Validation Macro-F1</div>
+          <div style="font-size:.85rem;">Majority Baseline <span style="float:right;" class="mono">0.1908</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:19%;"></div></div>
+          <div style="font-size:.85rem;">Random Forest · GroupKFold (By Loom) <span style="float:right;" class="mono">0.9266</span></div>
+          <div class="bar-track"><div class="bar-fill good" style="width:92.6%;"></div></div>
+          <div style="font-size:.85rem;">Random Forest · StratifiedKFold <span style="float:right;" class="mono">0.9804</span></div>
+          <div class="bar-track"><div class="bar-fill accent" style="width:98%;"></div></div>
+          <div style="font-size:.82rem;color:var(--muted);margin-top:.5rem;">Top features: <code>running_speed_hz</code> (0.231), <code>band_500_1000_share</code> (0.164), <code>spectral_centroid_hz</code> (0.148)</div>
         </div>
-        <div class="card">
-          <ul>
-            <li><b>450</b> training patches, <b>1,050</b> annotations (A/B/C), <b>120</b> isolated gold images; <b>68.44%</b> unanimous overall.</li>
-            <li><b>Row-Shift Fix:</b> Batches 7–8 paper entries by A were shifted +1 row; realigning raised A–C agreement from 24% → <b>91.84%</b> (B7) & 12% → <b>87.76%</b> (B8).</li>
-            <li><b>Hygiene:</b> Excluded 6 train–gold pixel duplicates + 3 near-black frames; reviewed 60 OOF patches (433 clean; 8 uncertain + 20 blind pending).</li>
-            <li><b>Gold Macro-F1 (N=120):</b> House-Rule <b>0.8814</b> → Unanimous <b>0.9077</b> → Cleaned <b>0.9153</b> (+0.0339, 95% CI [0.0081, 0.0710]).</li>
-          </ul>
+        <div class="list">
+          <div class="list-item"><strong>Dataset:</strong> 201 labelled 2-second WAVs (2000/4000 Hz) across 24 looms + 6 unlabelled recordings after 6 cleaning rules.</div>
+          <div class="list-item"><strong>Physical Signatures:</strong> <code>belt_slip</code> lowers speed &lt;10 Hz; <code>misalignment</code> peaks at ~20 Hz (2×); <code>bearing_wear</code> elevates 500–1000 Hz energy.</div>
+          <div class="list-item"><strong>Leakage Check:</strong> <code>GroupKFold</code> (0.9403 acc) gives a realistic unseen-loom estimate vs. <code>StratifiedKFold</code> (0.9851 acc).</div>
         </div>
       </div>
     </section>
 
-    <!-- Slide 5: Task 4 -->
+    <!-- 4 -->
     <section class="slide">
-      <div class="badge">Task 4 · MLOps & Monitoring</div>
-      <h2>Model Drift Diagnosis and Monitoring</h2>
-      <div class="grid grid-2" style="align-items:center;">
-        <div class="card" style="display:flex;flex-direction:column;gap:.6rem;">
-          <img class="chart" src="assets/task4_weekly_perf.png" alt="Weekly Performance" style="max-height:190px;object-fit:contain;" />
-          <img class="chart" src="assets/task4_weekly_features.png" alt="Weekly Features by Hall" style="max-height:190px;object-fit:contain;" />
-        </div>
-        <div class="card">
-          <ul>
-            <li><b>6,864</b> unique IST readings (111 duplicates removed); 100% initial model reproduced (0.8262 audited acc).</li>
-            <li><b>3 Root Causes:</b> Firmware 2.3 ±4g scaling bug (Hall B W5, Hall A W13), 6 unseen RL-9 looms (Hall C W8), genuine belt lot (Hall A W9).</li>
-            <li><b>Weeks 10–12 (n=311):</b> Initial <b>0.6682</b> F1 → Pipeline-Fixed <b>0.7623</b> F1 → Retrained (≤W9) <b>0.9024</b> F1 (0.9486 acc).</li>
-            <li>Shipped <code>src/monitor.py</code>, Week 13 report, <b>5/5 passing pytest tests</b> & green GitHub Actions CI.</li>
-          </ul>
+      <div><div class="kicker">Task 3 · LabelLens</div><h2>Label Quality Audit and Clean-Up</h2></div>
+      <div class="body cols-2">
+        <div><img class="fig" src="assets/task3_batch_agreement.png" alt="Batch Unanimous Agreement" /></div>
+        <div class="list">
+          <div class="list-item"><strong>Scope:</strong> 450 training patches, 1,050 annotations (A/B/C), 120 isolated gold images; <b>68.44%</b> unanimous overall.</div>
+          <div class="list-item"><strong>Row-Shift Fix:</strong> Batches 7–8 paper entries by A were shifted +1 row; realigning raised A–C agreement from 24% → <b>91.84%</b> (B7) and 12% → <b>87.76%</b> (B8).</div>
+          <div class="list-item"><strong>Hygiene:</strong> Excluded 6 train–gold pixel duplicates and 3 near-black frames; reviewed 60 OOF patches (433 clean; 8 uncertain + 20 blind pending).</div>
+          <div class="list-item"><strong>Gold Macro-F1 (N=120):</strong> House-Rule <b>0.8814</b> → Unanimous <b>0.9077</b> → Cleaned <b>0.9153</b> (+0.0339, 95% CI [0.0081, 0.0710]).</div>
         </div>
       </div>
     </section>
 
-    <!-- Slide 6 -->
+    <!-- 5 -->
     <section class="slide">
-      <div class="badge">Reflection & Curriculum</div>
-      <h2>Engineering Lessons & B.Tech. CSE Connection</h2>
-      <div class="grid grid-2">
-        <div class="card">
-          <h3 style="margin-bottom:.8rem;color:var(--accent);">Key Lessons</h3>
-          <ul>
-            <li>Invariant features (<code>kurtosis</code> vs <code>rms_g</code>) isolate sensor scaling from mechanical wear.</li>
-            <li>Strict temporal splits (≤W9 vs W10–12) and isolated gold sets prevent leakage.</li>
-            <li>Pending human reviews are disclosed honestly, never fabricated.</li>
-          </ul>
+      <div><div class="kicker">Task 4 · MLOps & Monitoring</div><h2>Model Drift Diagnosis and Monitoring</h2></div>
+      <div class="body cols-2">
+        <div style="display:flex;flex-direction:column;gap:.75rem;">
+          <img class="fig" src="assets/task4_weekly_perf.png" alt="Weekly Performance" style="max-height:175px;object-fit:contain;" />
+          <img class="fig" src="assets/task4_weekly_features.png" alt="Weekly Features" style="max-height:175px;object-fit:contain;" />
         </div>
-        <div class="card">
-          <h3 style="margin-bottom:.8rem;color:var(--accent2);">Semesters 1–3 CSE Subjects</h3>
-          <ul>
-            <li><b>Python & Data Structures:</b> Modular pipelines & SHA-256 deduplication.</li>
-            <li><b>Linear Algebra & Calculus:</b> Standardization, logistic regression & SVMs.</li>
-            <li><b>DBMS & Software Eng.:</b> Primary-key joins, <code>pytest</code> & GitHub Actions CI.</li>
-          </ul>
+        <div class="list">
+          <div class="list-item"><strong>Data & Reproduction:</strong> 6,864 unique IST readings (111 duplicates removed); 100% initial model reproduced (0.8262 audited acc).</div>
+          <div class="list-item"><strong>3 Root Causes:</strong> Firmware 2.3 ±4g scaling bug (Hall B W5, Hall A W13), 6 unseen RL-9 looms (Hall C W8), genuine belt lot (Hall A W9).</div>
+          <div class="list-item"><strong>Weeks 10–12 (n=311):</strong> Initial <b>0.6682</b> F1 → Pipeline-Fixed <b>0.7623</b> F1 → Retrained (≤W9) <b>0.9024</b> F1 (0.9486 acc).</div>
+          <div class="list-item"><strong>Monitoring & CI:</strong> Shipped <code>src/monitor.py</code>, Week 13 report, <b>5/5 passing pytest tests</b> & green GitHub Actions CI.</div>
         </div>
       </div>
     </section>
 
-    <!-- Slide 7 -->
+    <!-- 6 -->
     <section class="slide">
-      <div class="badge">Repositories</div>
-      <h2>Thank You — Questions & Viva</h2>
-      <div class="grid grid-3" style="margin-top:1rem;">
-        <div class="card"><div class="label">Task 2</div><p style="margin-top:.5rem;"><a href="https://github.com/dkshah25/Loom-Fault-Classifier-from-Vibration-Data" target="_blank">Loom-Fault-Classifier-from-Vibration-Data</a></p></div>
-        <div class="card"><div class="label">Task 3</div><p style="margin-top:.5rem;"><a href="https://github.com/dkshah25/labellens" target="_blank">dkshah25/labellens</a></p></div>
-        <div class="card"><div class="label">Task 4</div><p style="margin-top:.5rem;"><a href="https://github.com/dkshah25/torodo-model-drift-monitor" target="_blank">torodo-model-drift-monitor</a></p></div>
+      <div><div class="kicker">Reflection & Curriculum</div><h2>Engineering Lessons & B.Tech. CSE Connection</h2></div>
+      <div class="body cols-2">
+        <div class="panel">
+          <div style="font-weight:600;margin-bottom:1rem;">Key Engineering Lessons</div>
+          <div class="list">
+            <div class="list-item"><strong>Invariant Features:</strong> Comparing <code>kurtosis</code> vs <code>rms_g</code> isolates sensor scaling from mechanical wear.</div>
+            <div class="list-item"><strong>Leakage Prevention:</strong> Strict temporal splits (≤W9 vs W10–12), <code>GroupKFold</code>, and isolated gold sets.</div>
+            <div class="list-item"><strong>Honest Reporting:</strong> Pending human reviews are disclosed explicitly, never fabricated.</div>
+          </div>
+        </div>
+        <div class="panel">
+          <div style="font-weight:600;margin-bottom:1rem;">Semesters 1–3 CSE Subjects Applied</div>
+          <div class="list">
+            <div class="list-item"><strong>Python & Data Structures:</strong> Modular pipelines & SHA-256 deduplication.</div>
+            <div class="list-item"><strong>Linear Algebra & Calculus:</strong> Standardization, logistic regression & SVMs.</div>
+            <div class="list-item"><strong>DBMS & Software Eng.:</strong> Primary-key joins, <code>pytest</code> & GitHub Actions CI.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide">
+      <div><div class="kicker">Repositories</div><h2>Public Code & Reproducibility</h2></div>
+      <div class="body cols-3">
+        <div class="panel"><div class="kicker">Task 2</div><a href="https://github.com/dkshah25/Loom-Fault-Classifier-from-Vibration-Data" target="_blank">Loom-Fault-Classifier-from-Vibration-Data</a></div>
+        <div class="panel"><div class="kicker">Task 3</div><a href="https://github.com/dkshah25/labellens" target="_blank">dkshah25/labellens</a></div>
+        <div class="panel"><div class="kicker">Task 4</div><a href="https://github.com/dkshah25/torodo-model-drift-monitor" target="_blank">torodo-model-drift-monitor</a></div>
       </div>
     </section>
 
   </div>
 
-  <div class="nav">
-    <div id="counter">1 / 7</div>
-    <div class="btns">
-      <button onclick="go(-1)">← Prev</button>
-      <button onclick="go(1)">Next →</button>
+  <div class="footer">
+    <div>Dharmit Kunal Shah · B.Tech. CSE (2025–2029) · Torodo by Workora</div>
+    <div class="controls">
+      <span id="counter" class="mono">1 / 7</span>
+      <button onclick="go(-1)">Prev</button>
+      <button onclick="go(1)">Next</button>
     </div>
   </div>
 
   <script>
     const slides = [...document.querySelectorAll('.slide')];
-    const progress = document.getElementById('progress');
+    const bar = document.getElementById('bar');
     const counter = document.getElementById('counter');
     let idx = 0;
     function render() {
-      slides.forEach((s, i) => {
-        s.classList.remove('active', 'prev');
-        if (i === idx) s.classList.add('active');
-        else if (i < idx) s.classList.add('prev');
-      });
-      progress.style.width = ((idx + 1) / slides.length * 100) + '%';
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      bar.style.width = ((idx + 1) / slides.length * 100) + '%';
       counter.textContent = `${idx + 1} / ${slides.length}`;
     }
-    function go(d) {
-      idx = Math.max(0, Math.min(slides.length - 1, idx + d));
-      render();
-    }
+    function go(d) { idx = Math.max(0, Math.min(slides.length - 1, idx + d)); render(); }
     document.addEventListener('keydown', e => {
       if (e.key === 'ArrowRight' || e.key === ' ') go(1);
       if (e.key === 'ArrowLeft') go(-1);
