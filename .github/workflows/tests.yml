@@ -9,4 +9,4 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r starter/requirements.txt pytest
-      - run: pytest -q
+      - run: pytest tests/ -q
