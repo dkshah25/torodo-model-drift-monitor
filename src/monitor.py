@@ -22,12 +22,12 @@ ALERT = 0.25
 
 def level(val: float) -> str:
     if not np.isfinite(val):
-        return "WARN"
+        return "watch"
     if val > ALERT:
-        return "ALERT"
+        return "alarm"
     if val > WARN:
-        return "WARN"
-    return "ok"
+        return "watch"
+    return "OK"
 
 
 def run_monitor(ref_path: Path, cur_path: Path, out_md: Path, out_csv: Path | None = None, loom_reg_path: Path | None = None) -> int:
@@ -63,12 +63,12 @@ def run_monitor(ref_path: Path, cur_path: Path, out_md: Path, out_csv: Path | No
             val = psi(ref[f].values, sub[f].values)
             lvl = level(val)
             results.append({"hall": hall, "feature": f, "psi": round(val, 4), "level": lvl, "n": len(sub)})
-            if lvl == "ALERT":
+            if lvl == "alarm":
                 alerts.append(f"{f} ({val:.2f})")
-            elif lvl == "WARN":
+            elif lvl == "watch":
                 warns.append(f"{f} ({val:.2f})")
 
-        status = "ALERT" if alerts else ("WARN" if warns else "ok")
+        status = "alarm" if alerts else ("watch" if warns else "OK")
         hall_summaries.append(
             f"- **Hall {hall} ({status}, n={len(sub)}):** "
             f"alerts={len(alerts)} [{', '.join(alerts[:3])}], "

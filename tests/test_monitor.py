@@ -30,9 +30,9 @@ def test_doubled_amplitude_is_a_finite_alert():
 
 
 def test_level_thresholds():
-    assert level(0.05) == "ok"
-    assert level(0.15) == "WARN"
-    assert level(0.30) == "ALERT"
+    assert level(0.05) == "OK"
+    assert level(0.15) == "watch"
+    assert level(0.30) == "alarm"
 
 
 def test_zero_variance_reference_is_finite():
