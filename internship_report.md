@@ -3,8 +3,9 @@
 ## 1. Cover Page
 - **Name:** Dharmit Kunal Shah
 - **PRN / Roll Number:** 25070122073
-- **Degree & Branch:** Bachelor of Technology — Computer Science and Engineering
-- **College:** Symbiosis Institute of Technology, Pune
+- **University:** Symbiosis International (Deemed University)
+- **Institute:** Symbiosis Institute of Technology, Pune
+- **Programme & Branch:** Bachelor of Technology (B.Tech.) — Computer Science and Engineering (Batch 2025–2029)
 - **Organisation:** Torodo by Workora
 - **Internship Field:** AI & Machine Learning
 - **Internship ID:** TOR-2612-97W5GY
@@ -75,10 +76,13 @@ This internship taught me four practical engineering habits that textbooks rarel
 
 ---
 
-## 7. How It Connects to My Course
-- **Probability & Statistics:** Applied Cohen's $\kappa$, Population Stability Index (PSI), and paired bootstrap confidence intervals to quantify agreement and drift.
-- **Machine Learning & Pattern Recognition:** Used regularized logistic regression, RBF SVMs, stratified $k$-fold cross-validation, and macro-F1 / per-class recall under class imbalance.
-- **Software Engineering & MLOps:** Built modular Python CLI tools, automated `pytest` suites, and GitHub Actions CI workflows.
+## 7. How It Connects to My Academic Programme
+My AI & Machine Learning internship at Torodo by Workora directly complements my B.Tech. Computer Science and Engineering coursework across Semesters 1–3:
+- **Python Programming & Data Structures:** Used to build modular data-processing pipelines, hash-based image deduplication (Task 3), and efficient tabular/array operations (Task 4).
+- **Programming Paradigm and Problem Solving & Discrete Mathematics:** Applied to decompose ambiguous failure modes, test row-shift hypotheses, and formalize deterministic cleaning rules.
+- **Linear Algebra and Calculus:** Provided the numerical foundation for feature standardization, logistic regression, and SVM decision boundaries.
+- **Database Management Systems:** Informed primary-key (`reading_id`) deduplication, relational joins across `production_log.csv` and `verified_labels.csv`, and audit-trail integrity.
+- **Software Engineering:** Guided version control, automated `pytest` suites, documentation, and reproducible GitHub Actions CI workflows.
 
 ---
 
