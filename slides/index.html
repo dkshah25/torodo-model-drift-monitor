@@ -125,10 +125,15 @@
     <!-- 2 -->
     <section class="slide">
       <div><div class="kicker">Overview</div><h2>Three-Project Engineering Arc</h2></div>
-      <div class="body cols-3">
-        <div class="panel"><div class="kicker">Task 2</div><p style="font-weight:600;margin-bottom:.5rem;">Loom Fault Classifier</p><p style="font-size:.92rem;color:#4b5563;line-height:1.5;">Classify 4 loom conditions from 2-second mono WAVs while preventing loom-level data leakage.</p></div>
-        <div class="panel"><div class="kicker">Task 3 · LabelLens</div><p style="font-weight:600;margin-bottom:.5rem;">Label Quality Audit</p><p style="font-size:.92rem;color:#4b5563;line-height:1.5;">Diagnose noisy fabric-patch labels, fix a 1-row paper-entry shift, and evaluate on an isolated gold set.</p></div>
-        <div class="panel"><div class="kicker">Task 4</div><p style="font-weight:600;margin-bottom:.5rem;">Drift Diagnosis & Monitor</p><p style="font-size:.92rem;color:#4b5563;line-height:1.5;">Separate firmware scaling bugs from genuine wear, retrain without leakage, and ship a CLI monitor.</p></div>
+      <div class="body" style="gap:1.5rem;">
+        <div class="cols-3" style="display:grid;gap:1.25rem;">
+          <div class="panel"><div class="kicker">Task 2 · Audio</div><p style="font-weight:600;margin-bottom:.5rem;">Loom Fault Classifier</p><p style="font-size:.92rem;color:#4b5563;line-height:1.55;">Classify 4 loom conditions from 2-second mono WAVs while preventing loom-level data leakage via <code>GroupKFold</code>.</p></div>
+          <div class="panel"><div class="kicker">Task 3 · LabelLens</div><p style="font-weight:600;margin-bottom:.5rem;">Label Quality Audit</p><p style="font-size:.92rem;color:#4b5563;line-height:1.55;">Diagnose noisy fabric-patch labels, fix a 1-row paper-entry shift, and evaluate on an isolated 120-image gold set.</p></div>
+          <div class="panel"><div class="kicker">Task 4 · MLOps</div><p style="font-weight:600;margin-bottom:.5rem;">Drift Diagnosis & Monitor</p><p style="font-size:.92rem;color:#4b5563;line-height:1.55;">Separate firmware scaling bugs from genuine wear, retrain without leakage, and ship a tested CLI drift monitor.</p></div>
+        </div>
+        <div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:2rem;">
+          <div><div class="kicker" style="margin-bottom:.25rem;">The Unifying Thread</div><p style="font-size:.95rem;color:#374151;line-height:1.5;">Across all three tasks at Tantuvi Textiles, model accuracy depended more on <strong>data hygiene, process forensics, and leakage-free evaluation</strong> than on model complexity.</p></div>
+        </div>
       </div>
     </section>
 
@@ -188,22 +193,28 @@
     <!-- 6 -->
     <section class="slide">
       <div><div class="kicker">Reflection & Curriculum</div><h2>Engineering Lessons & B.Tech. CSE Connection</h2></div>
-      <div class="body cols-2">
-        <div class="panel">
-          <div style="font-weight:600;margin-bottom:1rem;">Key Engineering Lessons</div>
-          <div class="list">
-            <div class="list-item"><strong>Invariant Features:</strong> Comparing <code>kurtosis</code> vs <code>rms_g</code> isolates sensor scaling from mechanical wear.</div>
-            <div class="list-item"><strong>Leakage Prevention:</strong> Strict temporal splits (≤W9 vs W10–12), <code>GroupKFold</code>, and isolated gold sets.</div>
-            <div class="list-item"><strong>Honest Reporting:</strong> Pending human reviews are disclosed explicitly, never fabricated.</div>
+      <div class="body" style="gap:1.5rem;">
+        <div class="cols-2" style="display:grid;gap:1.5rem;">
+          <div class="panel">
+            <div style="font-weight:600;margin-bottom:1rem;">Key Engineering Lessons</div>
+            <div class="list">
+              <div class="list-item"><strong>Invariant Features:</strong> Comparing <code>kurtosis</code> vs <code>rms_g</code> isolates sensor scaling from mechanical wear.</div>
+              <div class="list-item"><strong>Leakage Prevention:</strong> Strict temporal splits (≤W9 vs W10–12), <code>GroupKFold</code>, and isolated gold sets.</div>
+              <div class="list-item"><strong>Honest Reporting:</strong> Pending human reviews are disclosed explicitly, never fabricated.</div>
+            </div>
+          </div>
+          <div class="panel">
+            <div style="font-weight:600;margin-bottom:1rem;">Semesters 1–3 CSE Subjects Applied</div>
+            <div class="list">
+              <div class="list-item"><strong>Python & Data Structures:</strong> Modular pipelines & SHA-256 deduplication.</div>
+              <div class="list-item"><strong>Linear Algebra & Calculus:</strong> Standardization, logistic regression & SVMs.</div>
+              <div class="list-item"><strong>DBMS & Software Eng.:</strong> Primary-key joins, <code>pytest</code> & GitHub Actions CI.</div>
+            </div>
           </div>
         </div>
         <div class="panel">
-          <div style="font-weight:600;margin-bottom:1rem;">Semesters 1–3 CSE Subjects Applied</div>
-          <div class="list">
-            <div class="list-item"><strong>Python & Data Structures:</strong> Modular pipelines & SHA-256 deduplication.</div>
-            <div class="list-item"><strong>Linear Algebra & Calculus:</strong> Standardization, logistic regression & SVMs.</div>
-            <div class="list-item"><strong>DBMS & Software Eng.:</strong> Primary-key joins, <code>pytest</code> & GitHub Actions CI.</div>
-          </div>
+          <div class="kicker" style="margin-bottom:.25rem;">Next Steps</div>
+          <p style="font-size:.95rem;color:#374151;line-height:1.5;">Collect additional labelled <code>RL-9</code> loom samples to improve unseen-machine recall, and complete the pending human blind validation in Task 3.</p>
         </div>
       </div>
     </section>
@@ -211,10 +222,16 @@
     <!-- 7 -->
     <section class="slide">
       <div><div class="kicker">Repositories</div><h2>Public Code & Reproducibility</h2></div>
-      <div class="body cols-3">
-        <div class="panel"><div class="kicker">Task 2</div><a href="https://github.com/dkshah25/Loom-Fault-Classifier-from-Vibration-Data" target="_blank">Loom-Fault-Classifier-from-Vibration-Data</a></div>
-        <div class="panel"><div class="kicker">Task 3</div><a href="https://github.com/dkshah25/labellens" target="_blank">dkshah25/labellens</a></div>
-        <div class="panel"><div class="kicker">Task 4</div><a href="https://github.com/dkshah25/torodo-model-drift-monitor" target="_blank">torodo-model-drift-monitor</a></div>
+      <div class="body" style="gap:1.5rem;">
+        <div class="cols-3" style="display:grid;gap:1.25rem;">
+          <div class="panel"><div class="kicker">Task 2</div><p style="font-weight:600;margin-bottom:.4rem;">Loom Fault Classifier</p><p style="font-size:.88rem;color:#4b5563;margin-bottom:.75rem;">201 WAVs · GroupKFold 0.9266 F1</p><a href="https://github.com/dkshah25/Loom-Fault-Classifier-from-Vibration-Data" target="_blank">View Repository →</a></div>
+          <div class="panel"><div class="kicker">Task 3</div><p style="font-weight:600;margin-bottom:.4rem;">LabelLens</p><p style="font-size:.88rem;color:#4b5563;margin-bottom:.75rem;">450 patches · Gold Macro-F1 0.9153</p><a href="https://github.com/dkshah25/labellens" target="_blank">View Repository →</a></div>
+          <div class="panel"><div class="kicker">Task 4</div><p style="font-size:.88rem;font-weight:600;margin-bottom:.4rem;">Model Drift Monitor</p><p style="font-size:.88rem;color:#4b5563;margin-bottom:.75rem;">6,864 readings · W10–12 F1 0.9024</p><a href="https://github.com/dkshah25/torodo-model-drift-monitor" target="_blank">View Repository →</a></div>
+        </div>
+        <div class="panel">
+          <div class="kicker" style="margin-bottom:.25rem;">Thank You</div>
+          <p style="font-size:.95rem;color:#374151;line-height:1.5;">All notebooks, reports, unit tests (<code>pytest</code>), and CI workflows are reproducible and publicly verifiable. Ready for Viva & Technical Discussion.</p>
+        </div>
       </div>
     </section>
 
