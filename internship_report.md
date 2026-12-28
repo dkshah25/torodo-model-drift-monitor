@@ -15,7 +15,20 @@ This report documents my applied AI and Machine Learning internship completed on
 
 ---
 
-## 3. Project 1 — Task 3: Label Quality Audit and Clean-Up
+## 3. Project 1 — Task 2: Loom Fault Classifier from Vibration Data
+**What was asked and why it mattered:**  
+Tantuvi Textiles needed an automated classifier to detect four loom conditions (`normal`, `bearing_wear`, `belt_slip`, `misalignment`) from 2-second mono WAV vibration recordings (2000 Hz or 4000 Hz) so technicians could prioritize maintenance.
+
+**What I did, step by step:**  
+I audited the raw audio recordings, applied six data-cleaning rules to retain **201** labelled recordings across **24** looms (plus **6** unlabelled recordings for prediction), and extracted time- and frequency-domain features including `running_speed_hz`, `band_500_1000_share`, and `spectral_centroid_hz`. I evaluated a Random Forest classifier using both `StratifiedKFold` and loom-grouped `GroupKFold` cross-validation to test generalization to unseen looms.
+
+**Result, what went wrong, and what I learned:**  
+`StratifiedKFold` achieved **0.9851** accuracy (**0.9804** pooled OOF macro-F1), whereas `GroupKFold` achieved **0.9403** accuracy (**0.9266** pooled OOF macro-F1), compared with **0.6169** accuracy (**0.1908** macro-F1) for the majority baseline. The gap between `StratifiedKFold` and `GroupKFold` showed that loom-level grouping is essential to avoid optimistic leakage when predicting on new looms.  
+**Link:** https://github.com/dkshah25/Loom-Fault-Classifier-from-Vibration-Data
+
+---
+
+## 4. Project 2 — Task 3: Label Quality Audit and Clean-Up
 **What was asked and why it mattered:**  
 Tantuvi Textiles inspects finished cloth on a lit frame and captures 48×48 greyscale patches around potential defects (`ok`, `hole`, `stain`, `broken_end`, `slub`). A first classifier trained on inspector labels underperformed, and the quality head needed to know whether the labels themselves were the bottleneck before investing in a larger model.
 
@@ -28,7 +41,7 @@ The final cleaned dataset retained **433** images (`KEEP`: 386, `RELABEL`: 47, `
 
 ---
 
-## 4. Project 2 — Task 4: Model Drift Diagnosis and Monitoring
+## 5. Project 3 — Task 4: Model Drift Diagnosis and Monitoring
 **What was asked and why it mattered:**  
 On 7 September 2026, Tantuvi Textiles deployed loom-health model v1 (multinomial logistic regression on 10 vibration features predicting `normal`, `bearing_wear`, `belt_slip`, or `misalignment`). After four stable weeks, Hall B technicians reported excessive false alarms, Hall C's six new looms were flagged almost every shift, and Hall A experienced increased belt-slip alerts. I was asked to diagnose what went wrong, separate pipeline bugs from genuine shop-floor changes, retrain a clean v2 model, and ship a tested weekly drift monitor.
 
@@ -51,7 +64,7 @@ I also completed `src/monitor.py`, ran it on `incoming_week13.csv` (`reports/wee
 
 ---
 
-## 5. What I Learned
+## 6. What I Learned
 This internship taught me four practical engineering habits that textbooks rarely emphasize:
 1. **Invariant-feature diagnostics:** Comparing which features moved (`rms_g`, `peak_g`) against which stayed invariant (`kurtosis`, `crest_factor`) immediately separated a sensor-scaling bug from mechanical wear.
 2. **Process-error forensics:** In Task 3, visual inspection of contact sheets prevented me from shifting the wrong inspector's labels.
@@ -60,19 +73,19 @@ This internship taught me four practical engineering habits that textbooks rarel
 
 ---
 
-## 6. How It Connects to My Course
+## 7. How It Connects to My Course
 - **Probability & Statistics:** Applied Cohen's $\kappa$, Population Stability Index (PSI), and paired bootstrap confidence intervals to quantify agreement and drift.
 - **Machine Learning & Pattern Recognition:** Used regularized logistic regression, RBF SVMs, stratified $k$-fold cross-validation, and macro-F1 / per-class recall under class imbalance.
 - **Software Engineering & MLOps:** Built modular Python CLI tools, automated `pytest` suites, and GitHub Actions CI workflows.
 
 ---
 
-## 7. Conclusion
+## 8. Conclusion
 If I were to extend this work, I would collect more labelled `RL-9` loom samples to improve `RL9_macro_f1` beyond 0.2319, and complete the independent human validation of the 8 uncertain patches and 20-image blind guide in Task 3. Next, I want to learn automated data-validation frameworks (such as Pandera or Great Expectations) and shadow-deployment patterns for streaming sensor pipelines.
 
 ---
 
-## 8. Attachments
+## 9. Attachments
 - Torodo Certificate (when issued)
 - Torodo College Report (when issued)
-- Public Repositories: `dkshah25/labellens` (Task 3) and `dkshah25/torodo-model-drift-monitor` (Task 4)
+- Public Repositories: `dkshah25/Loom-Fault-Classifier-from-Vibration-Data` (Task 2), `dkshah25/labellens` (Task 3), and `dkshah25/torodo-model-drift-monitor` (Task 4)
