@@ -17,12 +17,16 @@
       --good: #047857;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    @keyframes aurora {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 12% 18%, #fbcfe8 0%, transparent 45%),
-        radial-gradient(circle at 88% 82%, #bae6fd 0%, transparent 50%),
-        linear-gradient(135deg, #fdf2f8 0%, #eff6ff 100%);
+      background: linear-gradient(-45deg, #fbcfe8, #e0f2fe, #ddd6fe, #bae6fd, #fce7f3);
+      background-size: 350% 350%;
+      animation: aurora 12s ease infinite;
       color: var(--ink);
       height: 100vh;
       overflow: hidden;
